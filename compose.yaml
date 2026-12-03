@@ -1,0 +1,84 @@
+services:
+  database:
+    image: mariadb:11.4
+    container_name: wedrink-db
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - wedrink_db_data:/var/lib/mysql
+      - ./database/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    networks:
+      - wedrink_net
+
+  website:
+    build:
+      context: ./website
+    container_name: wedrink-web
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "80:80"
+    depends_on:
+      - database
+    networks:
+      - wedrink_net
+
+  phpmyadmin:
+    image: phpmyadmin:5
+    container_name: wedrink-pma
+    restart: unless-stopped
+    environment:
+      PMA_HOST: database
+      PMA_PORT: 3306
+      UPLOAD_LIMIT: 64M
+    ports:
+      - "9090:80"
+    depends_on:
+      - database
+    networks:
+      - wedrink_net
+
+  ftp:
+    build:
+      context: ./ftp
+    container_name: wedrink-ftp
+    restart: unless-stopped
+    environment:
+      FTP_PENGELOLA_PASS: ${FTP_PENGELOLA_PASS:?isi dulu di .env}
+      FTP_KARYAWAN_PASS: ${FTP_KARYAWAN_PASS:?isi dulu di .env}
+      FTP_PASV_ADDRESS: ${FTP_PASV_ADDRESS:?isi dulu di .env}
+      TZ: ${TZ:-Asia/Jakarta}
+    ports:
+      - "21:21"
+      - "21000-21010:21000-21010"
+    volumes:
+      - ./shared:/srv/laporan
+    networks:
+      - wedrink_net
+
+  samba:
+    image: dperson/samba
+    container_name: wedrink-samba
+
+    ports:
+      - "445:445"
+      - "139:139"
+      - "137:137/udp"
+      - "138:138/udp"
+
+    volumes:
+      - ./shared:/shared
+
+    command: >
+      -u "pengelola;pengelola123"
+      -u "karyawan;karyawan123"
+      -s "shared;/shared;yes;no;no;pengelola"
+      -s "shared-karyawan;/shared;yes;yes;no;karyawan"
+volumes:
+  wedrink_db_data:
+
+networks:
+  wedrink_net:
+    name: wedrink_net

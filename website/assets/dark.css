@@ -1,0 +1,52 @@
+/* Taruh di assets/dark.css, dimuat setelah style.css */
+.theme-toggle{width:40px;height:40px;border-radius:999px;border:1px solid rgba(127,127,127,.4);background:transparent;color:inherit;font-size:18px;cursor:pointer}
+.theme-toggle:focus-visible{outline:3px solid #5cc8f5;outline-offset:2px}
+
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0d1a22;--s1:#14252f;--s2:#1b313d;--line:#2a4555;--tx:#e7f1f7;--mut:#9fb5c3;--acc:#5cc8f5}
+[data-theme="dark"] body,
+[data-theme="dark"] .navbar,[data-theme="dark"] .hero,
+[data-theme="dark"] .menu-section,[data-theme="dark"] .footer{background:var(--bg);color:var(--tx);border-color:var(--line)}
+[data-theme="dark"] h1,[data-theme="dark"] h2,[data-theme="dark"] h3,
+[data-theme="dark"] .brand,[data-theme="dark"] .product-price,
+[data-theme="dark"] .cart-total strong{color:var(--tx)}
+[data-theme="dark"] p,[data-theme="dark"] .product-description,[data-theme="dark"] .price-label,
+[data-theme="dark"] .product-category,[data-theme="dark"] .cart-disclaimer,
+[data-theme="dark"] .cart-item-details span,[data-theme="dark"] .nav-links a{color:var(--mut)}
+[data-theme="dark"] .nav-links a.nav-active,[data-theme="dark"] .nav-links a:hover{color:var(--acc)}
+[data-theme="dark"] .product-card,[data-theme="dark"] .about-section,[data-theme="dark"] .cart-panel,
+[data-theme="dark"] .cart-item,[data-theme="dark"] .cart-empty,[data-theme="dark"] .empty-catalog{background:var(--s1);color:var(--tx);border-color:var(--line)}
+[data-theme="dark"] .product-visual{background:var(--s2)}
+[data-theme="dark"] .search-box,[data-theme="dark"] .product-options select,
+[data-theme="dark"] .category-chip,[data-theme="dark"] .cart-button,
+[data-theme="dark"] .quantity-controls button,[data-theme="dark"] .close-cart{background:var(--s2);color:var(--tx);border-color:var(--line)}
+[data-theme="dark"] .search-box input{background:transparent;color:var(--tx)}
+[data-theme="dark"] .category-chip.active,[data-theme="dark"] .add-button,
+[data-theme="dark"] .primary-button,[data-theme="dark"] .cart-count{background:var(--acc);color:#06202c;border-color:var(--acc)}
+[data-theme="dark"] .cart-overlay{background:rgba(3,10,14,.72)}
+
+/* Gaya tambahan: form checkout dan tombol laporan */
+.checkout-field{display:block;width:100%;margin:0 0 8px;padding:10px 12px;border:1px solid rgba(127,127,127,.4);border-radius:10px;background:transparent;color:inherit;font:inherit;resize:vertical}
+.checkout-msg{min-height:1.2em;margin:0 0 8px;font-size:.9rem}
+[data-theme="dark"] .checkout-field{background:var(--s2);color:var(--tx);border-color:var(--line)}
+
+/* Tombol laporan setelah checkout + perbaikan teks keranjang mode gelap */
+.after-checkout{display:grid;gap:8px;margin-top:10px}
+.after-checkout[hidden]{display:none}
+.report-button{display:block;text-align:center;text-decoration:none}
+.report-pdf{display:block;text-align:center;padding:10px 14px;border:1px solid currentColor;border-radius:999px;color:inherit;font-weight:600;text-decoration:none}
+[data-theme="dark"] .cart-item-details strong{color:var(--tx)}
+[data-theme="dark"] .cart-total span{color:var(--mut)}
+[data-theme="dark"] .cart-items,[data-theme="dark"] .cart-heading,[data-theme="dark"] .cart-footer{border-color:var(--line);scrollbar-color:var(--line) var(--s1)}
+
+/* Transisi tema: lingkaran tema baru melebar dari tombol; cadangan: fade warna */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-old(root){z-index:1}
+::view-transition-new(root){z-index:2}
+.theme-anim,.theme-anim *{transition:background-color .8s ease,color .8s ease,border-color .8s ease!important}
+
+/* Panel keranjang bisa di-scroll supaya tombol laporan selalu terjangkau */
+.cart-panel{max-height:100vh;max-height:100dvh;overflow-y:auto;overscroll-behavior:contain}
+
+/*buat logo di header sama footer*/
+.brand-logo { height: 60px; width: 201px; display;block }
+.footer .brand-logo { height: 50px; width: 50px; }
